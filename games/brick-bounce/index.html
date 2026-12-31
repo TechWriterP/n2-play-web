@@ -16,7 +16,7 @@
     <p id="status" role="status"></p>
     <div class="actions"><button id="launch" data-icon="launch" type="button">Launch ball</button><button id="pause" data-icon="pause" type="button">Pause</button><button id="restart" data-icon="restart" type="button">Restart</button><button id="full" data-icon="full" type="button" hidden>Full screen</button>
       <div class="speed" role="group" aria-label="Ball speed"><button type="button" data-speed="slow" aria-pressed="true"><span aria-hidden="true">🐢 </span>Slow</button><button type="button" data-speed="medium" aria-pressed="false"><span aria-hidden="true">🐇 </span>Medium</button><button type="button" data-speed="fast" aria-pressed="false"><span aria-hidden="true">🚀 </span>Fast</button></div></div>
-    <p class="notes">Bounce the ball off your paddle to clear every brick. If you miss, just launch again. No sound. Move the mouse anywhere, slide a finger over the play area, or press the Left and Right arrow keys. Change the speed at any time. Progress is not saved.</p>
+    <div class="help"><button id="read" data-icon="read" type="button" aria-pressed="false" hidden>Read it to me</button><p class="notes"><span id="how">Bounce the ball off your paddle to clear every brick. If you miss, just launch again. Move the mouse anywhere, slide a finger over the play area, or press the Left and Right arrow keys. Change the speed at any time.</span> No sound effects. Progress is not saved.</p></div>
   </main>
   <script type="module" src="scripts/game.js"></script>
 </body>

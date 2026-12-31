@@ -1,4 +1,5 @@
 import { addTile, canMove, changed, newBoard, slide } from './engine.js';
+import { readAloud } from './speak.js';
 
 /** @typedef {import('./engine.js').Direction} Direction */
 /** @type {Record<string, Direction>} */
@@ -64,6 +65,7 @@ document.addEventListener('pointerup', event => {
 });
 pause.addEventListener('click', () => { paused = !paused; render(); });
 document.querySelector('#restart')?.addEventListener('click', () => { board = newBoard(random); paused = false; won = false; message = welcome; render(); moves[0]?.focus(); });
+readAloud(/** @type {HTMLButtonElement} */ (document.querySelector('#read')), () => document.querySelector('#how')?.textContent ?? '');
 document.querySelector('#exit')?.addEventListener('click', () => window.location.assign('../../index.html'));
 render();
 moves[0]?.focus();

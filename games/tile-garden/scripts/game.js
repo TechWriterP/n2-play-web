@@ -1,4 +1,5 @@
 import { isComplete, newGarden, toggle } from './engine.js';
+import { readAloud } from './speak.js';
 
 let board = newGarden();
 let paused = false;
@@ -32,6 +33,7 @@ for (let index = 0; index < 9; index++) {
 document.addEventListener('keydown', event => { if (event.repeat && (event.key === 'Enter' || event.key === ' ')) event.preventDefault(); });
 pauseButton.addEventListener('click', () => { paused = !paused; render(); });
 document.querySelector('#restart')?.addEventListener('click', () => { board = newGarden(); paused = false; render(); gardenElement.querySelector('button')?.focus(); });
+readAloud(/** @type {HTMLButtonElement} */ (document.querySelector('#read')), () => document.querySelector('#how')?.textContent ?? '');
 document.querySelector('#exit')?.addEventListener('click', () => window.location.assign('../../index.html'));
 render();
 gardenElement.querySelector('button')?.focus();

@@ -1,4 +1,5 @@
 import { advance, bricks, HEIGHT, movePaddle, newGame, PADDLE, RADIUS, serve, speeds, WIDTH } from './engine.js';
+import { readAloud } from './speak.js';
 
 const colors = ['#ff7ab8', '#ffa53b', '#ffe14d', '#5fe3c0'];
 const ink = '#1c1038';
@@ -105,6 +106,7 @@ const full = /** @type {HTMLButtonElement} */ (document.querySelector('#full'));
 full.hidden = window.location.protocol === 'game:' || !document.fullscreenEnabled;
 full.addEventListener('click', () => { void (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => {}); });
 document.addEventListener('fullscreenchange', () => { full.textContent = document.fullscreenElement ? 'Leave full screen' : 'Full screen'; });
+readAloud(/** @type {HTMLButtonElement} */ (document.querySelector('#read')), () => document.querySelector('#how')?.textContent ?? '');
 document.querySelector('#exit')?.addEventListener('click', () => window.location.assign('../../index.html'));
 render();
 launch.focus();

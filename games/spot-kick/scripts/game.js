@@ -1,4 +1,5 @@
 import { shoot, SHOTS, sides, spots } from './engine.js';
+import { readAloud } from './speak.js';
 
 const teams = ['Gold', 'Violet'];
 const buttons = /** @type {HTMLButtonElement[]} */ ([...document.querySelectorAll('#goal button')]);
@@ -83,6 +84,7 @@ document.querySelector('#goal')?.addEventListener('keydown', event => {
 pause.addEventListener('click', () => { paused = !paused; render(); });
 document.querySelector('#one')?.addEventListener('click', () => start(1));
 document.querySelector('#two')?.addEventListener('click', () => start(2));
+readAloud(/** @type {HTMLButtonElement} */ (document.querySelector('#read')), () => document.querySelector('#how')?.textContent ?? '');
 document.querySelector('#exit')?.addEventListener('click', () => window.location.assign('../../index.html'));
 start(1);
 // Setting focus can scroll a small screen past the top of the game.
