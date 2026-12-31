@@ -1,0 +1,28 @@
+:root { color-scheme: dark; font-family: system-ui, sans-serif; background: #4316a0; color: #fff; }
+* { box-sizing: border-box; }
+h1, button, #status, #score, #board { font-family: "Arial Rounded MT Bold", system-ui, sans-serif; }
+body { margin: 0; font-size: 18px; touch-action: manipulation; }
+main { max-width: 720px; margin: auto; padding: 24px; }
+header, .actions { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+header span { font-weight: 700; }
+h1 { font-size: 44px; font-weight: 900; line-height: 1.1; margin: 16px 0 8px; }
+h1:focus { outline: none; box-shadow: none; }
+p { line-height: 1.5; margin: 12px 0; }
+button { min-height: 56px; min-width: 56px; border: 0; border-radius: 18px; background: #fff; color: #1c1038; font: inherit; font-weight: 800; padding: 12px 22px; cursor: pointer; box-shadow: 0 5px 0 #b794ff; }
+button:hover { filter: brightness(1.06); }
+button:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 1px 0 #b794ff; }
+button:disabled { cursor: default; opacity: .7; }
+:focus-visible { outline: 4px solid #22d3ee; outline-offset: 3px; box-shadow: 0 0 0 9px #1c1038; }
+.actions { justify-content: center; }
+.notes { color: #fbeaff; font-size: 15px; margin-top: 24px; }
+#status { text-align: center; min-height: 3em; font-size: 20px; font-weight: 700; }
+#score { text-align: center; font-size: 24px; margin: 8px 0; }
+#play { display: block; width: 100%; max-width: 600px; aspect-ratio: 5 / 3; margin: 0 auto; border-radius: 22px; background: #22085c; cursor: none; touch-action: none; }
+#launch { background: #ffcf3f; box-shadow: 0 5px 0 #c98a00; }
+#launch:focus-visible { box-shadow: 0 0 0 9px #1c1038; }
+.speed { margin-top: 20px; gap: 10px; }
+.speed button { background: #6a35d9; color: #fff; }
+.speed button[aria-pressed="true"] { background: #fff; color: #1c1038; }
+.speed button[aria-pressed="true"]::before { content: "✓ "; }
+@media (max-width: 480px) { main { padding: 12px; } h1 { font-size: 34px; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }

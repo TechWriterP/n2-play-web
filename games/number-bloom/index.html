@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+  <meta name="robots" content="noindex" />
+  <meta name="referrer" content="no-referrer" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Number Bloom — N2 Play</title>
+  <link rel="stylesheet" href="assets/game.css" />
+</head>
+<body>
+  <main>
+    <header><span>N2 Play / Puzzle</span><button id="exit" type="button">Exit game</button></header>
+    <h1>Number Bloom</h1>
+    <p>Slide all the tiles in one direction. Matching numbers join and double. Grow a tile to 2048.</p>
+    <div class="play">
+      <table id="board" aria-label="Number tiles"><tbody>
+        <tr><td></td><td></td><td></td><td></td></tr>
+        <tr><td></td><td></td><td></td><td></td></tr>
+        <tr><td></td><td></td><td></td><td></td></tr>
+        <tr><td></td><td></td><td></td><td></td></tr>
+      </tbody></table>
+      <div class="moves" role="group" aria-label="Move tiles">
+        <button type="button" data-direction="up">↑ Up</button>
+        <button type="button" data-direction="left">← Left</button>
+        <button type="button" data-direction="right">→ Right</button>
+        <button type="button" data-direction="down">↓ Down</button>
+      </div>
+    </div>
+    <p id="status" role="status"></p>
+    <div class="actions"><button id="pause" type="button">Pause</button><button id="restart" type="button">Restart</button></div>
+    <p class="notes">No timer. No sound. Press an arrow key, choose a direction, or swipe the board. Progress is not saved.</p>
+  </main>
+  <script type="module" src="scripts/game.js"></script>
+</body>
+</html>
