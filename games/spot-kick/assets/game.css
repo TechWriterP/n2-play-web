@@ -13,6 +13,13 @@ button:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 1px 0 #
 button:disabled { cursor: default; opacity: .7; }
 :focus-visible { outline: 4px solid #22d3ee; outline-offset: 3px; box-shadow: 0 0 0 9px #1c1038; }
 .actions { justify-content: center; }
+/* Icons sit beside the words, for children who are still learning to read. */
+[data-icon]::before { content: ""; display: inline-block; width: 24px; height: 24px; margin-right: 8px; vertical-align: -5px; background: currentColor; }
+[data-icon="exit"]::before { clip-path: path("M3 3h10v4h-3V6H6v12h4v-1h3v4H3ZM15 6l7 6-7 6v-4H9v-4h6Z"); }
+[data-icon="pause"]::before { clip-path: path("M5 4h5v16H5ZM14 4h5v16h-5Z"); }
+[data-icon="play"]::before { clip-path: path("M6 3.5 20.5 12 6 20.5Z"); }
+[data-icon="one"]::before { clip-path: path("M12 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10ZM3 22c0-6 3.5-9 9-9s9 3 9 9Z"); }
+[data-icon="two"]::before { clip-path: path("M7 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM17 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM.5 21c0-5 2-8 6.5-8 2.5 0 4 1 5 2.5 1-1.5 2.5-2.5 5-2.5 4.5 0 6.5 3 6.5 8Z"); }
 .notes { color: #fbeaff; font-size: 15px; margin: 14px 0 0; }
 #status { text-align: center; min-height: 1.5em; margin: 10px 0; font-size: 20px; font-weight: 700; }
 #score { text-align: center; font-size: 28px; font-weight: 900; margin: 6px 0 0; }
@@ -27,5 +34,5 @@ button:disabled { cursor: default; opacity: .7; }
 .mark { min-height: 1.6em; font-size: 20px; }
 [data-ball] .mark { font-size: 26px; line-height: 1.2; }
 @keyframes kick { from { transform: scale(.85); } }
-@media (max-width: 480px) { main { padding: 12px; } h1 { font-size: 28px; } #status { min-height: 3em; } #score { font-size: 22px; } }
+@media (max-width: 480px) { main { padding: 12px; } header, .actions { gap: 10px; } [data-icon] { padding-inline: 12px; } [data-icon]::before { margin-right: 6px; } h1 { font-size: 28px; } #status { min-height: 3em; } #score { font-size: 22px; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }

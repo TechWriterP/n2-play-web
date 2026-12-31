@@ -36,6 +36,7 @@ function render() {
     : teams.map((name, team) => `${name}: ${goalsBy(team)} from ${shotsBy(team).length}`).join(' · ');
   status.textContent = paused ? 'Game paused. Resume when you are ready.' : message;
   pause.textContent = paused ? 'Resume' : 'Pause';
+  pause.dataset.icon = paused ? 'play' : 'pause';
 }
 
 /** @param {number} count */

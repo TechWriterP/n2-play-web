@@ -19,6 +19,7 @@ function render() {
   }
   statusElement.textContent = paused ? 'Garden paused. Resume when you are ready.' : isComplete(board) ? 'Your garden is in full bloom. Well done! Start again whenever you like.' : 'Help every tile bloom. Take your time.';
   pauseButton.textContent = paused ? 'Resume' : 'Pause';
+  pauseButton.dataset.icon = paused ? 'play' : 'pause';
 }
 
 for (let index = 0; index < 9; index++) {

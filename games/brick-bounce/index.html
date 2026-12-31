@@ -11,11 +11,11 @@
 </head>
 <body>
   <main>
-    <header><h1>Brick Bounce</h1><p id="score"></p><button id="exit" type="button">Exit game</button></header>
+    <header><h1>Brick Bounce</h1><p id="score"></p><button id="exit" data-icon="exit" type="button">Exit game</button></header>
     <canvas id="play" width="1800" height="1080" role="img" aria-label="Play area with bricks at the top and your paddle at the bottom"></canvas>
     <p id="status" role="status"></p>
-    <div class="actions"><button id="launch" type="button">Launch ball</button><button id="pause" type="button">Pause</button><button id="restart" type="button">Restart</button><button id="full" type="button" hidden>Full screen</button>
-      <div class="speed" role="group" aria-label="Ball speed"><button type="button" data-speed="slow" aria-pressed="true">Slow</button><button type="button" data-speed="medium" aria-pressed="false">Medium</button><button type="button" data-speed="fast" aria-pressed="false">Fast</button></div></div>
+    <div class="actions"><button id="launch" data-icon="launch" type="button">Launch ball</button><button id="pause" data-icon="pause" type="button">Pause</button><button id="restart" data-icon="restart" type="button">Restart</button><button id="full" data-icon="full" type="button" hidden>Full screen</button>
+      <div class="speed" role="group" aria-label="Ball speed"><button type="button" data-speed="slow" aria-pressed="true"><span aria-hidden="true">🐢 </span>Slow</button><button type="button" data-speed="medium" aria-pressed="false"><span aria-hidden="true">🐇 </span>Medium</button><button type="button" data-speed="fast" aria-pressed="false"><span aria-hidden="true">🚀 </span>Fast</button></div></div>
     <p class="notes">Bounce the ball off your paddle to clear every brick. If you miss, just launch again. No sound. Move the mouse anywhere, slide a finger over the play area, or press the Left and Right arrow keys. Change the speed at any time. Progress is not saved.</p>
   </main>
   <script type="module" src="scripts/game.js"></script>

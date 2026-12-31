@@ -23,6 +23,7 @@ function render() {
   for (const button of moves) button.disabled = paused;
   status.textContent = paused ? 'Game paused. Resume when you are ready.' : message;
   pause.textContent = paused ? 'Resume' : 'Pause';
+  pause.dataset.icon = paused ? 'play' : 'pause';
 }
 
 /** @param {Direction} direction */

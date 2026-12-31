@@ -24,6 +24,7 @@ function render() {
   const text = paused ? 'Game paused. Resume when you are ready.' : message;
   if (status.textContent !== text) status.textContent = text;
   pause.textContent = paused ? 'Resume' : 'Pause';
+  pause.dataset.icon = paused ? 'play' : 'pause';
 }
 
 /** @param {number} x @param {number} y @param {number} size */
