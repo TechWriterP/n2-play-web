@@ -11,15 +11,12 @@
 </head>
 <body>
   <main>
-    <header><span>N2 Play / Arcade</span><button id="exit" type="button">Exit game</button></header>
-    <h1>Brick Bounce</h1>
-    <p>Bounce the ball off your paddle to clear every brick. If you miss, just launch again.</p>
-    <p id="score"></p>
-    <canvas id="play" width="1200" height="720" role="img" aria-label="Play area with bricks at the top and your paddle at the bottom"></canvas>
+    <header><h1>Brick Bounce</h1><p id="score"></p><button id="exit" type="button">Exit game</button></header>
+    <canvas id="play" width="1800" height="1080" role="img" aria-label="Play area with bricks at the top and your paddle at the bottom"></canvas>
     <p id="status" role="status"></p>
-    <div class="actions"><button id="launch" type="button">Launch ball</button><button id="pause" type="button">Pause</button><button id="restart" type="button">Restart</button></div>
-    <div class="actions speed" role="group" aria-label="Ball speed"><button type="button" data-speed="slow" aria-pressed="true">Slow</button><button type="button" data-speed="medium" aria-pressed="false">Medium</button><button type="button" data-speed="fast" aria-pressed="false">Fast</button></div>
-    <p class="notes">No sound. Move the mouse or your finger over the play area, or press the Left and Right arrow keys. Change the speed at any time. Progress is not saved.</p>
+    <div class="actions"><button id="launch" type="button">Launch ball</button><button id="pause" type="button">Pause</button><button id="restart" type="button">Restart</button><button id="full" type="button" hidden>Full screen</button>
+      <div class="speed" role="group" aria-label="Ball speed"><button type="button" data-speed="slow" aria-pressed="true">Slow</button><button type="button" data-speed="medium" aria-pressed="false">Medium</button><button type="button" data-speed="fast" aria-pressed="false">Fast</button></div></div>
+    <p class="notes">Bounce the ball off your paddle to clear every brick. If you miss, just launch again. No sound. Move the mouse anywhere, slide a finger over the play area, or press the Left and Right arrow keys. Change the speed at any time. Progress is not saved.</p>
   </main>
   <script type="module" src="scripts/game.js"></script>
 </body>

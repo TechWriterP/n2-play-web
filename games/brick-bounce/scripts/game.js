@@ -71,11 +71,13 @@ function start() {
 }
 
 launch.addEventListener('click', start);
-canvas.addEventListener('click', start);
-// A finger can land anywhere in the play area, so the paddle also moves on the first touch.
+// Any empty space launches, because the pointer is often outside the play area.
+document.addEventListener('click', event => { if (event.target instanceof HTMLElement && !event.target.closest('button')) start(); });
+// The mouse steers from anywhere, so slipping past the edge never loses the paddle. A finger steers only on the play area, so the page can still scroll.
 for (const type of /** @type {const} */ (['pointerdown', 'pointermove'])) document.addEventListener(type, event => {
+  if (paused || (event.pointerType === 'touch' && event.target !== canvas)) return;
   const area = canvas.getBoundingClientRect();
-  if (!paused && event.target === canvas) movePaddle(game, (event.clientX - area.left) / area.width * WIDTH);
+  movePaddle(game, (event.clientX - area.left) / area.width * WIDTH);
 });
 document.addEventListener('keydown', event => {
   // A held Enter or Space must not press a button again, including one that just received focus.
@@ -97,6 +99,11 @@ for (const button of speedButtons) button.addEventListener('click', () => {
 });
 pause.addEventListener('click', () => { paused = !paused; render(); });
 document.querySelector('#restart')?.addEventListener('click', () => { game = newGame(); paused = false; message = welcome; render(); launch.focus(); });
+// The desktop app has its own fullscreen control, and iPhones do not offer this one.
+const full = /** @type {HTMLButtonElement} */ (document.querySelector('#full'));
+full.hidden = window.location.protocol === 'game:' || !document.fullscreenEnabled;
+full.addEventListener('click', () => { void (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => {}); });
+document.addEventListener('fullscreenchange', () => { full.textContent = document.fullscreenElement ? 'Leave full screen' : 'Full screen'; });
 document.querySelector('#exit')?.addEventListener('click', () => window.location.assign('../../index.html'));
 render();
 launch.focus();
