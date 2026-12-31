@@ -2,10 +2,9 @@
 * { box-sizing: border-box; }
 h1, button, #status, #score, #board { font-family: "Arial Rounded MT Bold", system-ui, sans-serif; }
 body { margin: 0; font-size: 18px; touch-action: manipulation; }
-main { max-width: 720px; margin: auto; padding: 24px; }
+main { max-width: 900px; margin: auto; padding: 14px 24px; }
 header, .actions { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
-header span { font-weight: 700; }
-h1 { font-size: 44px; font-weight: 900; line-height: 1.1; margin: 16px 0 8px; }
+h1 { font-size: 34px; font-weight: 900; line-height: 1.1; margin: 0; }
 h1:focus { outline: none; box-shadow: none; }
 p { line-height: 1.5; margin: 12px 0; }
 button { min-height: 56px; min-width: 56px; border: 0; border-radius: 18px; background: #fff; color: #1c1038; font: inherit; font-weight: 800; padding: 12px 22px; cursor: pointer; box-shadow: 0 5px 0 #ff7ab8; }
@@ -14,13 +13,14 @@ button:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 1px 0 #
 button:disabled { cursor: default; opacity: .7; }
 :focus-visible { outline: 4px solid #22d3ee; outline-offset: 3px; box-shadow: 0 0 0 9px #1c1038; }
 .actions { justify-content: center; }
-.notes { color: #fbeaff; font-size: 15px; margin-top: 24px; }
-#status { text-align: center; min-height: 3em; font-size: 20px; font-weight: 700; }
-#garden { display: grid; grid-template-columns: repeat(3, minmax(56px, 1fr)); gap: 14px; max-width: 390px; margin: 24px auto; }
-#garden button { aspect-ratio: 1; font-size: clamp(32px, 9vw, 68px); line-height: 1; padding: 4px; border-radius: 26px; background: #8f2a63; color: #ffc2e2; box-shadow: 0 7px 0 #470a2d; }
+.notes { color: #fbeaff; font-size: 15px; margin: 14px 0 0; }
+#status { text-align: center; min-height: 1.5em; margin: 10px 0; font-size: 20px; font-weight: 700; }
+/* Boards shrink with the window height so the whole game fits without scrolling. */
+#garden { display: grid; grid-template-columns: repeat(3, minmax(56px, 1fr)); gap: 14px; max-width: clamp(220px, 100vh - 300px, 390px); margin: 14px auto 18px; }
+#garden button { aspect-ratio: 1; font-size: clamp(32px, min(9vw, 8vh), 68px); line-height: 1; padding: 4px; border-radius: 26px; background: #8f2a63; color: #ffc2e2; box-shadow: 0 7px 0 #470a2d; }
 #garden button[aria-pressed="true"] { background: #ffcf3f; color: #b0125f; box-shadow: 0 7px 0 #c98a00; animation: bloom .25s ease-out; }
 #garden button:disabled { opacity: 1; }
 #garden button:focus-visible { box-shadow: 0 0 0 9px #1c1038; }
 @keyframes bloom { from { transform: scale(.8); } }
-@media (max-width: 480px) { main { padding: 12px; } h1 { font-size: 34px; } }
+@media (max-width: 480px) { main { padding: 12px; } h1 { font-size: 28px; } #status { min-height: 3em; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }

@@ -11,9 +11,7 @@
 </head>
 <body>
   <main>
-    <header><span>N2 Play / Puzzle</span><button id="exit" type="button">Exit game</button></header>
-    <h1>Number Bloom</h1>
-    <p>Slide all the tiles in one direction. Matching numbers join and double. Grow a tile to 2048.</p>
+    <header><h1>Number Bloom</h1><button id="exit" type="button">Exit game</button></header>
     <div class="play">
       <table id="board" aria-label="Number tiles"><tbody>
         <tr><td></td><td></td><td></td><td></td></tr>
@@ -30,7 +28,7 @@
     </div>
     <p id="status" role="status"></p>
     <div class="actions"><button id="pause" type="button">Pause</button><button id="restart" type="button">Restart</button></div>
-    <p class="notes">No timer. No sound. Press an arrow key, choose a direction, or swipe the board. Progress is not saved.</p>
+    <p class="notes">Slide all the tiles in one direction. Matching numbers join and double. Grow a tile to 2048. No timer. No sound. Press an arrow key, choose a direction, or swipe the board. Progress is not saved.</p>
   </main>
   <script type="module" src="scripts/game.js"></script>
 </body>

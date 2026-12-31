@@ -14,12 +14,12 @@ button:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 1px 0 #
 button:disabled { cursor: default; opacity: .7; }
 :focus-visible { outline: 4px solid #22d3ee; outline-offset: 3px; box-shadow: 0 0 0 9px #1c1038; }
 .actions { justify-content: center; }
-.notes { color: #fbeaff; font-size: 15px; margin-top: 24px; }
+.notes { color: #fbeaff; font-size: 15px; margin: 14px 0 0; }
 #status { text-align: center; min-height: 3em; font-size: 20px; font-weight: 700; }
 header h1 { font-size: 34px; margin: 0; }
 #score { font-size: 24px; margin: 0; }
 main #status { min-height: 1.5em; margin: 10px 0; }
-#play { display: block; /* As large as fits with the title and buttons on screen. */ width: min(100%, max(300px, (100vh - 220px) * 5 / 3)); aspect-ratio: 5 / 3; margin: 10px auto 0; border-radius: 22px; background: #22085c; cursor: none; touch-action: none; }
+#play { display: block; /* As large as fits with the title and buttons on screen. */ width: min(100%, max(300px, (100vh - 282px) * 5 / 3)); aspect-ratio: 5 / 3; margin: 10px auto 0; border-radius: 22px; background: #22085c; cursor: none; touch-action: none; }
 #launch { background: #ffcf3f; box-shadow: 0 5px 0 #c98a00; }
 #launch:focus-visible { box-shadow: 0 0 0 9px #1c1038; }
 .speed { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
